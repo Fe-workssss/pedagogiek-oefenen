@@ -1,0 +1,97 @@
+:root {
+  --bg: #eef1f8; --vlak: #ffffff; --inkt: #17213a; --zacht: #55607c; --lijn: #cfd6e6;
+  --blauw: #2b4bd8; --op-blauw: #ffffff; --geel: #ffcf3f; --op-geel: #17213a;
+  --juist: #0f7553; --juist-bg: #d5f0e4; --fout: #b92f43; --fout-bg: #fbdde0;
+  --kop: "Bricolage Grotesque", system-ui, sans-serif;
+  --tekst: "Atkinson Hyperlegible", system-ui, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121829; --vlak: #1d2640; --inkt: #eef1f8; --zacht: #a9b4d0; --lijn: #36415f;
+    --blauw: #9db0ff; --op-blauw: #121829; --juist: #7fdcb6; --juist-bg: #173d33;
+    --fout: #ffa3ae; --fout-bg: #4a2029;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--inkt); font: 400 1.0625rem/1.5 var(--tekst); -webkit-text-size-adjust: 100%; }
+h1, h2 { font-family: var(--kop); line-height: 1.1; text-wrap: balance; margin: 0; }
+button, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--geel); outline-offset: 3px; }
+main:focus { outline: none; }
+[hidden] { display: none !important; }
+
+.top { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem 0; min-height: 3.5rem; display: flex; justify-content: space-between; align-items: center; }
+.terug { color: var(--blauw); font-weight: 700; padding: .6rem 0; }
+.stand { margin-left: auto; color: var(--zacht); font-variant-numeric: tabular-nums; }
+main { max-width: 44rem; margin: 0 auto; padding: .5rem 1.25rem 4rem; }
+
+/* Startscherm */
+.start h1 { font-size: clamp(2.6rem, 12vw, 4.75rem); font-weight: 800; letter-spacing: -.03em; }
+.start > p { max-width: 34rem; color: var(--zacht); margin: 1rem 0 2rem; }
+.modi { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--inkt); }
+.modi a { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--lijn); color: inherit; text-decoration: none; }
+.modi svg { width: 3rem; height: 3rem; display: block; }
+.modi b { font: 600 1.35rem/1.2 var(--kop); display: block; }
+.modi span { color: var(--zacht); }
+.modi .best { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.modi a:hover b { color: var(--blauw); }
+.voet { color: var(--zacht); font-size: .95rem; margin-top: 2rem; }
+.f { fill: var(--blauw); } .g { fill: var(--geel); } .s { fill: none; stroke: var(--inkt); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+
+/* Vragen */
+.balk { height: 6px; background: var(--lijn); border-radius: 3px; overflow: hidden; margin-bottom: 1.75rem; }
+.balk i { display: block; height: 100%; background: var(--blauw); transition: width .25s; }
+.label { color: var(--zacht); margin: 0 0 .5rem; }
+.vraag { font-size: clamp(1.35rem, 5vw, 1.75rem); font-weight: 600; line-height: 1.3; margin-bottom: 1.5rem; text-wrap: pretty; }
+.opties { display: grid; gap: .6rem; }
+.opties button { text-align: left; background: var(--vlak); border: 2px solid var(--lijn); border-radius: 12px; padding: .85rem 1rem; min-height: 3.25rem; }
+.opties button:not(:disabled):hover { border-color: var(--blauw); }
+.opties button:disabled { cursor: default; color: inherit; }
+.opties .juist { background: var(--juist-bg); border-color: var(--juist); }
+.opties .fout { background: var(--fout-bg); border-color: var(--fout); }
+.uitleg { margin-top: 1.25rem; padding: 1rem 1.1rem; border-radius: 12px; background: var(--fout-bg); }
+.uitleg.goed { background: var(--juist-bg); }
+.uitleg p { margin: 0; } .uitleg b { display: block; }
+.knop { background: var(--blauw); color: var(--op-blauw); border: 0; border-radius: 12px; font-weight: 700; padding: .85rem 1.4rem; min-height: 3.25rem; }
+.knop.licht { background: transparent; color: var(--blauw); box-shadow: inset 0 0 0 2px var(--blauw); }
+.rij { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.rij .knop { flex: 1 1 10rem; }
+
+/* Tekeningen waarop je tikt */
+.teken { display: block; width: 100%; max-width: 27rem; margin: 0 auto; touch-action: manipulation; }
+.teken path { fill: var(--vlak); stroke: var(--inkt); stroke-width: 2; }
+.teken text { font: 700 14px var(--tekst); fill: var(--inkt); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.teken.drie text { font-size: 18px; }
+.teken g[role=button] { cursor: pointer; }
+.teken g[role=button]:hover path { fill: var(--geel); } .teken g[role=button]:hover text { fill: var(--op-geel); }
+.teken g:focus { outline: none; } .teken g:focus-visible path { stroke: var(--blauw); stroke-width: 6; }
+.teken g.juist path { fill: var(--juist-bg); stroke: var(--juist); stroke-width: 4; }
+.teken g.fout path { fill: var(--fout-bg); stroke: var(--fout); stroke-width: 4; }
+
+/* Flashcards */
+.keuze { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: 1.25rem; }
+.keuze select { background: var(--vlak); border: 2px solid var(--lijn); border-radius: 12px; padding: .65rem .8rem; max-width: 100%; }
+.kaart { width: 100%; min-height: 19rem; background: var(--vlak); border: 2px solid var(--inkt); border-radius: 20px; padding: 1.75rem 1.5rem; display: grid; place-content: center; text-align: center; font: 600 clamp(1.3rem, 5vw, 1.7rem)/1.3 var(--kop); white-space: pre-line; }
+.kaart.om { background: var(--geel); color: var(--op-geel); border-color: var(--geel); font: 400 1.15rem/1.5 var(--tekst); }
+.kaart.lijst.om { text-align: left; }
+.tip { text-align: center; color: var(--zacht); margin: .75rem 0 0; }
+
+/* Zes punten */
+textarea { width: 100%; min-height: 15rem; background: var(--vlak); border: 2px solid var(--lijn); border-radius: 12px; padding: 1rem; resize: vertical; }
+.punten { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.punten label { display: flex; gap: .8rem; padding: .8rem 0; border-bottom: 1px solid var(--lijn); cursor: pointer; }
+.punten input { width: 1.4rem; height: 1.4rem; flex: none; accent-color: var(--blauw); }
+
+/* Resultaat */
+.score { font: 800 clamp(4rem, 22vw, 7rem)/1 var(--kop); letter-spacing: -.04em; margin: 0 0 .5rem; }
+.fouten { margin: 2rem 0 0; padding: 0; list-style: none; }
+.fouten li { padding: 1rem 0; border-top: 1px solid var(--lijn); } .fouten p { margin: 0 0 .3rem; }
+.fouten small { color: var(--zacht); font-size: 1rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .uitleg, .kaart.om { animation: op .22s ease-out; }
+  @keyframes op { from { opacity: 0; transform: translateY(8px); } }
+}
+@media (prefers-reduced-motion: reduce) { .balk i { transition: none; } }
