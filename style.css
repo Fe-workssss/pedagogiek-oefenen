@@ -62,7 +62,7 @@ main { max-width: 44rem; margin: 0 auto; padding: .5rem 1.25rem 4rem; }
 /* Tekeningen waarop je tikt */
 .teken { display: block; width: 100%; max-width: 27rem; margin: 0 auto; touch-action: manipulation; }
 .teken path { fill: var(--vlak); stroke: var(--inkt); stroke-width: 2; }
-.teken text { font: 700 14px var(--tekst); fill: var(--inkt); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.teken text { font: 700 13px var(--tekst); fill: var(--inkt); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
 .teken.drie text { font-size: 18px; }
 .teken g[role=button] { cursor: pointer; }
 .teken g[role=button]:hover path { fill: var(--geel); } .teken g[role=button]:hover text { fill: var(--op-geel); }
