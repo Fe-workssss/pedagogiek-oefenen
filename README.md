@@ -1,5 +1,7 @@
 # Pedagogiek oefenen
 
+## 👉 [Open de oefensite](https://fe-workssss.github.io/pedagogiek-oefenen/)
+
 Een kleine oefensite voor het vak Pedagogiek 1: flashcards, een begrippenquiz en casussen.
 
 | Oefening | Wat je doet |
