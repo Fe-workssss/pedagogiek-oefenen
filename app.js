@@ -146,9 +146,10 @@ function kaarten(begin) {
   const nieuw = () => { stapel = schud(inHfst().filter((k) => !gekend.has(k[1]))); om = false; teken(); };
   const op = () => bewaar.schrijf("gekend", [...gekend]);
 
+  const zij = el("div", { className: "haakwerk" });
   function teken() {
-    const totaal = inHfst();
-    stand.textContent = `${totaal.filter((k) => gekend.has(k[1])).length} van ${totaal.length} gekend`;
+    const totaal = inHfst(), goed = totaal.filter((k) => gekend.has(k[1])).length;
+    zij.replaceChildren(patroon(goed, totaal.length, matchMedia("(max-width: 900px)").matches ? 16 : totaal.length > 30 ? 8 : 4), el("b", { textContent: `${goed} van ${totaal.length} vakjes dicht` }));
     if (!stapel.length) {
       vak.replaceChildren(el("h2", { className: "vraag", textContent: "Je kent alle kaarten in deze stapel" }),
         el("button", { className: "pri", textContent: "Opnieuw beginnen", onclick: () => { totaal.forEach((k) => gekend.delete(k[1])); op(); nieuw(); } }));
@@ -156,15 +157,15 @@ function kaarten(begin) {
     }
     const k = stapel[0];
     const kaart = el("button", { type: "button", className: "kaart" + (om ? " om" : "") + (k[2].includes("\n") ? " lijst" : ""), textContent: om ? k[2] : k[1], onclick: () => { om = !om; teken(); } });
-    vak.replaceChildren(kaart, om
-      ? el("div", { className: "rij" },
-          el("button", { textContent: "Nog niet", onclick: () => { stapel.push(stapel.shift()); om = false; teken(); } }),
-          el("button", { className: "pri", textContent: "Ken ik", onclick: () => { gekend.add(k[1]); op(); stapel.shift(); om = false; teken(); } }))
-      : el("p", { className: "mut", textContent: "Zeg eerst zelf het antwoord. Tik daarna op de kaart." }));
-    kaart.focus({ preventScroll: true });
+    vak.replaceChildren(kaart, el("div", { className: "rij" },
+      el("button", { textContent: "Nog eens oefenen", onclick: () => { stapel.push(stapel.shift()); om = false; teken(); } }),
+      el("button", { className: "pri", textContent: "Ken ik, haak dicht", onclick: () => { gekend.add(k[1]); op(); stapel.shift(); om = false; teken(); } })),
+      el("p", { className: "mut", textContent: om ? "Tik op de kaart om de vraag weer te zien." : "Zeg eerst zelf het antwoord. Tik daarna op de kaart." }));
+    if (document.activeElement !== document.body) kaart.focus({ preventScroll: true });
   }
   kies.value = hfst;
-  toonOef(el("div", { className: "keuze" }, kies), vak);
+  app.classList.add("start");
+  toon(el("div", { className: "werk kaartwerk" }, el("section", { className: "bol" }, el("h2", { textContent: "Flashcards" }), kies, zij), el("div", { className: "oef kaartvak" }, vak)));
   nieuw();
 }
 
@@ -224,29 +225,71 @@ function leren() {
   lijst();
   toon(el("h2", { textContent: "Leerstof" }), el("p", { className: "mut", textContent: "De volledige syllabus in eenvoudige taal. Bij elk onderdeel staat de pagina in je syllabus." }), zoek, vak);
 }
+/* Modellen waar je op kan tikken. De uitleg komt uit de tekst van het onderdeel zelf. */
+function maakTikbaar(nr, tekst) {
+  const begint = (naam) => [...tekst.querySelectorAll("p")].find((p) => p.firstElementChild && p.firstElementChild.tagName === "STRONG" && p.firstElementChild === p.firstChild && p.textContent.startsWith(naam + "."));
+  const paneel = el("div", { className: "tikuit", "aria-live": "polite" });
+  const zetUit = (naam, ...n) => paneel.replaceChildren(el("h4", { textContent: naam }), ...n);
+  const smal = matchMedia("(max-width: 600px)").matches, zonder = (p) => { const k = p.cloneNode(true); k.firstElementChild.remove(); return k; };
+  const maak = (fig, delen, kader) => {
+    if (smal) { fig.querySelector("svg").setAttribute("viewBox", kader); fig.classList.add("smal"); }
+    const svg = fig.querySelector("svg"); svg.setAttribute("role", "group"); fig.classList.add("tik");
+    const kies = (d) => { delen.forEach((e) => e.vormen.forEach((v) => v.classList.toggle("aan", e === d))); svg.querySelectorAll("[data-tik]").forEach((v) => v.setAttribute("aria-pressed", v.classList.contains("aan"))); zetUit(d.naam, ...d.uit()); };
+    delen.forEach((d) => d.vormen.forEach((v, i) => {
+      v.style.cursor = "pointer"; v.onclick = () => kies(d);
+      if (i) return;
+      v.dataset.tik = ""; v.setAttribute("role", "button"); v.setAttribute("tabindex", "0"); v.setAttribute("aria-label", d.naam);
+      v.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); kies(d); } };
+    }));
+    fig.before(el("p", { className: "tiktip", textContent: "Tik een deel aan voor de uitleg." })); fig.after(paneel); kies(delen[0]);
+  };
+  if (nr === "1.3.2") {
+    const oud = tekst.querySelector(".scroll:has(table)") || tekst.querySelector("table"); if (!oud) return;
+    const S = [["Autoritaire stijl", "Veel controle en weinig warmte."], ["Autoritatieve of democratische stijl", "Veel controle en veel warmte."], ["Verwaarlozende stijl", "Weinig controle en weinig warmte. Baumrind heeft deze stijl zelf niet verder onderzocht. Andere onderzoekers voegden hem later toe."], ["Toegeeflijke of permissieve stijl", "Weinig controle en veel warmte."]];
+    const kn = S.map(([naam, u]) => el("button", { type: "button", textContent: naam, onclick() { kn.forEach((k) => k.setAttribute("aria-pressed", k === this)); zetUit(naam, el("p", { textContent: u })); } }));
+    const kop = (t) => el("span", { textContent: t });
+    oud.replaceWith(el("p", { className: "tiktip", textContent: "Tik een stijl aan." }), el("div", { className: "vierkant" }, el("span"), kop("Weinig warmte (afwijzing)"), kop("Veel warmte"), kop("Veel controle"), kn[0], kn[1], kop("Weinig controle"), kn[2], kn[3]), paneel);
+    kn[1].click(); return;
+  }
+  const fig = tekst.querySelector(".fig"); if (!fig) return;
+  const q = (s) => [...fig.querySelectorAll(s)];
+  if (nr === "4.3") maak(fig, q("path.rand").map((v, i) => { const kort = v.nextElementSibling.textContent; return { naam: `${kort} (${["autonomie-ondersteuning", "structuur", "controle", "chaos"][i >> 1]}, vitamine-${i < 4 ? "rijk" : "arm"})`, vormen: [v], uit: () => [zonder(begint(kort))] }; }), "142 8 356 456");
+  if (nr === "4.4") {
+    const uit = (naam) => () => { const p = begint(naam), n = [zonder(p)]; for (let e = p.nextElementSibling; e && e.tagName === "UL"; e = e.nextElementSibling) n.push(e.cloneNode(true)); return n; };
+    maak(fig, [["Microsysteem", q("circle.k4")], ["Mesosysteem", q(".c3")], ["Exosysteem", q(".c2")], ["Macrosysteem", q(".c1")], ["Chronosysteem", [q("text.vet").find((t) => t.textContent.startsWith("Chrono"))]]].map(([naam, vormen]) => ({ naam, vormen, uit: uit(naam) })), "8 0 464 522");
+  }
+  if (nr === "4.8") {
+    const v = q("path.rand"), rijen = [...tekst.querySelectorAll("tbody tr")];
+    const hulp = ["Opvoedingsvoorlichting", "Opvoedingsondersteuning", "Hulpverlening", "Hulpverlening"];
+    maak(fig, ["Opvoedingsvragen", "Opvoedingsspanning", "Opvoedingscrisis", "Opvoedingsnood"].map((naam, i) => ({ naam, vormen: [v[i]], uit: () => [el("dl", {}, ...rijen.flatMap((r) => { const d = el("dd"); d.innerHTML = r.cells[i + 1].innerHTML; return [el("dt", { textContent: r.cells[0].textContent }), d]; }), el("dt", { textContent: "Welke hulp past?" }), el("dd", { textContent: hulp[i] }))] })), "10 6 300 300");
+  }
+}
 function sectie(x) {
   bewaar.schrijf("laatst", x.nr);
   const h = LES.find((y) => y.n === x.h), buren = alleSec.filter((y) => y.h === x.h), i = alleSec.indexOf(x), vorig = alleSec[i - 1], volgend = alleSec[i + 1];
-  const zij = el("div", { className: "zij", role: "navigation", "aria-label": "Onderdelen van dit hoofdstuk" }, el("b", { textContent: hfstNaam(h) }));
+  const strook = el("nav", { className: "strook", "aria-label": "Onderdelen van dit hoofdstuk" });
   const kies = el("select", { id: "kiessec", "aria-label": "Kies een onderdeel", onchange: () => { location.hash = kies.value; } });
+  const tel = el("b");
   buren.forEach((y) => {
-    const a = el("a", { href: "#" + y.id, textContent: `${y.nr} ${y.t}`, className: gelezen.has(y.nr) ? "gel" : "" });
-    if (y === x) a.setAttribute("aria-current", "page");
-    zij.append(a); kies.append(el("option", { value: y.id, textContent: `${y.nr} ${y.t}`, selected: y === x }));
+    const s = el("a", { href: "#" + y.id, title: `${y.nr} ${y.t}`, "aria-label": `${y.nr} ${y.t}`, className: gelezen.has(y.nr) ? "dicht" : "" });
+    if (y === x) s.setAttribute("aria-current", "page");
+    strook.append(s); kies.append(el("option", { value: y.id, textContent: `${gelezen.has(y.nr) ? "✓ " : ""}${y.nr} ${y.t}`, selected: y === x }));
   });
   const tekst = el("article", { className: "tekst" });
   tekst.innerHTML = x.html;
   tekst.prepend(el("p", { className: "bron", textContent: `${x.nr} · syllabus p. ${x.p}` }), el("h2", { textContent: x.t }));
   const knop = el("button", { type: "button" });
-  const zet = () => { knop.textContent = gelezen.has(x.nr) ? "✓ Gelezen" : "Markeer als gelezen"; knop.setAttribute("aria-pressed", gelezen.has(x.nr)); zij.querySelector("[aria-current]").className = gelezen.has(x.nr) ? "gel" : ""; };
+  const zet = () => { knop.textContent = gelezen.has(x.nr) ? "✓ Dicht gehaakt" : "Haak dit vakje dicht"; knop.setAttribute("aria-pressed", gelezen.has(x.nr)); strook.querySelector("[aria-current]").className = gelezen.has(x.nr) ? "dicht" : ""; tel.textContent = `${hfstNaam(h)}. ${telGelezen(x.h)} van ${telSec(x.h)} vakjes dicht`; };
   const bew = () => { bewaar.schrijf("gelezen", [...gelezen]); zet(); };
   knop.onclick = () => { gelezen.has(x.nr) ? gelezen.delete(x.nr) : gelezen.add(x.nr); bew(); };
   tekst.append(el("div", { className: "eind" }, el("div", { className: "rij" }, knop, x.h ? el("a", { className: "knop", href: "#kaarten-" + x.h, textContent: `Flashcards hoofdstuk ${x.h}` }) : null),
     el("div", { className: "rij" }, vorig ? el("a", { className: "knop", href: "#" + vorig.id, textContent: `← ${vorig.nr}` }) : el("span"),
-      volgend ? el("a", { className: "knop pri", href: "#" + volgend.id, textContent: `Gelezen, verder naar ${volgend.nr} →`, onclick: () => { gelezen.add(x.nr); bew(); } }) : null)));
+      volgend ? el("a", { className: "knop pri", href: "#" + volgend.id, textContent: `Haak dicht, verder naar ${volgend.nr}`, onclick: () => { gelezen.add(x.nr); bew(); } }) : null)));
   zet();
-  toon(el("div", { className: "leer" }, zij, el("div", {}, kies, tekst)));
-  const nu = zij.querySelector("[aria-current]"); zij.scrollTop = nu.offsetTop - zij.offsetTop - 80;
+  maakTikbaar(x.nr, tekst);
+  const koppen = [...tekst.querySelectorAll("h3")];
+  const inhoud = el("aside", { className: "inhoud" }, el("b", { textContent: "In dit onderdeel" }), ...koppen.map((k) => el("button", { type: "button", textContent: k.textContent, onclick: () => k.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }) })));
+  toon(el("div", { className: "kopstrook" }, el("div", {}, tel, strook), kies), el("div", { className: "leer" }, tekst, koppen.length > 1 ? inhoud : null));
 }
 
 /* Start en overzicht van de oefeningen */
@@ -263,8 +306,8 @@ function tegels() {
   }));
 }
 /* Eén vakje per flashcard, twaalf op een rij. Gekend is dicht gehaakt. */
-function patroon(goed, van) {
-  const rij = 12, r = Math.ceil(van / rij);
+function patroon(goed, van, rij = 12) {
+  const r = Math.ceil(van / rij);
   let vak = "";
   for (let i = 0; i < van; i++) vak += `<rect x="${(i % rij) * 20 + 1}" y="${Math.floor(i / rij) * 20 + 1}" width="20" height="20"${i < goed ? ' class="dicht"' : ""}/>`;
   const d = el("div"); d.innerHTML = `<svg class="patroon" viewBox="0 0 ${rij * 20 + 2} ${r * 20 + 2}" role="img" aria-label="${goed} van ${van} vakjes dicht">${vak}</svg>`;
