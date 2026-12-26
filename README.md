@@ -18,9 +18,7 @@ Een kleine oefensite voor het vak Pedagogiek 1: flashcards, een begrippenquiz en
 Alle oefenstof staat in `data.js`. Kopieer een regel, pas de tekst aan en bewaar het bestand.
 In `QUIZ` staat het juiste antwoord altijd vooraan. De site schudt de antwoorden zelf.
 
-## Lokaal openen
-
-Open `index.html` in een browser. Er is niets te installeren.
+https://fe-workssss.github.io/pedagogiek-oefenen/
 
 ## Bronnen
 
