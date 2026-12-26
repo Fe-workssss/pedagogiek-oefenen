@@ -262,27 +262,43 @@ function tegels() {
     return el("li", {}, a);
   }));
 }
+/* Eén vakje per flashcard, twaalf op een rij. Gekend is dicht gehaakt. */
+function patroon(goed, van) {
+  const rij = 12, r = Math.ceil(van / rij);
+  let vak = "";
+  for (let i = 0; i < van; i++) vak += `<rect x="${(i % rij) * 20 + 1}" y="${Math.floor(i / rij) * 20 + 1}" width="20" height="20"${i < goed ? ' class="dicht"' : ""}/>`;
+  const d = el("div"); d.innerHTML = `<svg class="patroon" viewBox="0 0 ${rij * 20 + 2} ${r * 20 + 2}" role="img" aria-label="${goed} van ${van} vakjes dicht">${vak}</svg>`;
+  return d.firstChild;
+}
 function start() {
   const gekend = new Set(bewaar.lees("gekend", [])), nKaart = KAARTEN.filter((k) => gekend.has(k[1])).length;
-  const scores = Object.keys(MODI).map((k) => [MODI[k].naam, bewaar.lees("best-" + k, 0)]).sort((a, b) => b[1] - a[1])[0];
+  const scores = Object.keys(MODI).filter((k) => k !== "kaarten").map((k) => [MODI[k].naam, bewaar.lees("best-" + k, 0)]).sort((a, b) => b[1] - a[1])[0];
   const laatst = alleSec.find((x) => x.nr === bewaar.lees("laatst", ""));
-  const vak = (naam, groot, onder, deel) => { const d = el("div", {}, el("span", { textContent: naam }), el("b", { textContent: groot })); if (deel !== undefined) { const m = el("div", { className: "meter" }, el("i")); m.firstChild.style.width = deel * 100 + "%"; d.append(m); } else d.append(el("span", { className: "mut", style: "font-weight:400", textContent: onder })); return d; };
-  toon(el("h2", { textContent: "Start" }),
-    el("div", { className: "rij" },
-      LES.length ? el("a", { className: "knop pri", href: "#" + (laatst || alleSec[1]).id, textContent: laatst ? `Verder lezen: ${laatst.nr} ${laatst.t}` : "Begin met hoofdstuk 1" }) : el("a", { className: "knop pri", href: "#kaarten", textContent: "Flashcards" }),
-      el("a", { className: "knop", href: "#quiz", textContent: "Begrippenquiz" })),
-    el("div", { className: "cijfers" },
-      LES.length ? vak("Leerstof gelezen", `${telGelezen()} / ${telSec()}`, "", telGelezen() / telSec()) : null,
-      vak("Flashcards gekend", `${nKaart} / ${KAARTEN.length}`, "", nKaart / KAARTEN.length),
-      vak("Beste score", scores[1] ? scores[1] + "%" : "nog geen", scores[1] ? scores[0] : "Speel een ronde van tien vragen.")),
-    el("h3", { className: "tus", textContent: "Per hoofdstuk" }),
-    ...Object.entries(HOOFDSTUKKEN).map(([n, t]) => {
-      const van = KAARTEN.filter((k) => k[0] === +n), goed = van.filter((k) => gekend.has(k[1])).length, eerste = alleSec.find((x) => x.h === +n && !gelezen.has(x.nr)) || alleSec.find((x) => x.h === +n);
-      return el("div", { className: "hrij" }, el("div", {}, el("b", { textContent: `${n}. ${t}` }), el("small", { textContent: (LES.length ? `${telGelezen(+n)} van ${telSec(+n)} onderdelen gelezen, ` : "") + `${goed} van ${van.length} flashcards gekend` })),
-        el("div", { className: "kn" }, eerste ? el("a", { className: "knop", href: "#" + eerste.id, textContent: "Leren" }) : null, el("a", { className: "knop", href: "#kaarten-" + n, textContent: "Flashcards" })));
-    }),
-    LES.length ? null : el("h3", { className: "tus", style: "margin-top:32px", textContent: "Alle oefeningen" }), LES.length ? null : tegels(),
-    el("p", { className: "mut", style: "margin:22px 0 0;font-size:15px", textContent: "De oefencasussen zijn zelf bedacht. Je voortgang blijft in deze browser, dus je gsm en je pc tellen apart." }));
+  const feit = (naam, waarde, deel) => { const d = el("div", {}, el("dt", { textContent: naam }), el("dd", { textContent: waarde })); if (deel !== undefined) { const m = el("div", { className: "meter" }, el("i")); m.firstChild.style.width = deel * 100 + "%"; d.append(m); } return d; };
+  toon(el("div", { className: "werk" },
+    el("section", { className: "bol" },
+      el("h2", { textContent: "Start" }),
+      el("p", { textContent: "Elk vakje is een flashcard. Ken je de kaart, dan haak je het vakje dicht." }),
+      el("div", { className: "tel", textContent: nKaart }),
+      el("p", { textContent: `van ${KAARTEN.length} vakjes dicht` }),
+      el("dl", {},
+        LES.length ? feit("Leerstof gelezen", `${telGelezen()} van ${telSec()} onderdelen`, telGelezen() / telSec()) : null,
+        feit("Beste score", scores[1] ? `${scores[1]}%, ${scores[0]}` : "nog geen")),
+      el("div", { className: "kn" },
+        LES.length ? el("a", { className: "knop pri", href: "#" + (laatst || alleSec[1]).id, textContent: laatst ? `Verder lezen: ${laatst.nr}` : "Begin met hoofdstuk 1" }) : null,
+        el("a", { className: "knop" + (LES.length ? "" : " pri"), href: "#kaarten", textContent: "Haak verder" }),
+        el("a", { className: "knop", href: "#quiz", textContent: "Begrippenquiz" }))),
+    el("div", { className: "toeren" },
+      ...Object.entries(HOOFDSTUKKEN).map(([n, t]) => {
+        const van = KAARTEN.filter((k) => k[0] === +n), goed = van.filter((k) => gekend.has(k[1])).length, eerste = alleSec.find((x) => x.h === +n && !gelezen.has(x.nr)) || alleSec.find((x) => x.h === +n);
+        return el("section", { className: "toer" },
+          el("div", {}, el("h3", { textContent: `${n}. ${t}` }),
+            el("small", { textContent: `${goed} van ${van.length} dicht` + (LES.length ? `, ${telGelezen(+n)} van ${telSec(+n)} onderdelen gelezen` : "") }),
+            el("div", { className: "kn" }, eerste ? el("a", { className: "knop", href: "#" + eerste.id, textContent: "Leren" }) : null, el("a", { className: "knop", href: "#kaarten-" + n, textContent: "Flashcards" }))),
+          patroon(goed, van.length));
+      }),
+      LES.length ? null : el("div", { className: "rest" }, el("h3", { className: "tus", textContent: "Alle oefeningen" }), tegels()),
+      el("p", { className: "mut voet", textContent: "De oefencasussen zijn zelf bedacht. Je voortgang blijft in deze browser, dus je gsm en je pc tellen apart." }))));
 }
 
 /* Navigatie: #start, #leren, #leren-1-3-1, #oefenen, #quiz, #kaarten-3 */
@@ -294,7 +310,7 @@ function route() {
   lnk(document.getElementById("nav"), groep === "oefenen" ? Object.entries(MODI).map(([a, b]) => [a, b.naam]) : groep === "leren" ? LES.map((h) => [alleSec.find((x) => x.h === h.n).id, h.n ? `H${h.n} ${KORT[h.n]}` : "Inleiding"]) : [],
     groep === "leren" && sec ? alleSec.find((x) => x.h === sec.h).id : k);
   const cur = document.querySelector("#nav [aria-current]"); if (cur) cur.parentNode.scrollLeft = cur.offsetLeft - 40;
-  stand.textContent = ""; huidig = k;
+  stand.textContent = ""; huidig = k; document.getElementById("app").classList.toggle("start", groep === "start");
   document.title = (m ? m.naam + " · " : sec ? `${sec.nr} ${sec.t} · ` : "") + "Pedagogiek 1 studeren";
   if (m) m.start(id.split("-")[1]); else if (sec) sectie(sec); else if (groep === "leren") leren(); else if (groep === "oefenen") oefenen(); else start();
 }
