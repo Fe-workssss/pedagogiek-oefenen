@@ -48,7 +48,7 @@ function wiel(kies) {
   const R = 192, punt = (gr, r) => [Math.sin(gr * Math.PI / 180) * r, -Math.cos(gr * Math.PI / 180) * r].map((v) => v.toFixed(1));
   return tekening("wiel", "-200 -200 400 400", "Opvoedingskompas", KOMPAS.map((naam, i) => {
     const [x1, y1] = punt(i * 45, R), [x2, y2] = punt(i * 45 + 45, R), [x, y] = punt(i * 45 + 22.5, 139);
-    return { naam, x, y, pad: `M0 0L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z` };
+    return { naam, x: i === 3 ? +x + 6 : x, y, pad: `M0 0L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z` };
   }), kies);
 }
 function driehoek(kies) {

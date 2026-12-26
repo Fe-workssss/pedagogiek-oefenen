@@ -1,8 +1,8 @@
+:root{--bg:#ffffff;--page:#fbeef2;--ink:#3b0a1c;--mut:#7a4456;--line:#ecc9d4;--panel:#fdf3f6;--brand:#a3123f;--accent:#d14d76;--key:#a3123f;--draad:#a3123f;--gaas:#d98aa3;--knop:#a3123f;--knopt:#ffffff;--k4:#5a1730;--ok:#1d7f4f;--okbg:#ddf2e6;--bad:#a8430f;--badbg:#fdeadb;--t0:#ffe3a1;--t1:#e6eaf6;--t2:#cfd8f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#23252e;--page:#15161c;--ink:#f5f3f6;--mut:#c9c6d0;--line:#5d6070;--panel:#30323e;--brand:#30323e;--accent:#ff9db8;--key:#ffc4d3;--draad:#ff86aa;--gaas:#9194a5;--knop:#ffc4d3;--knopt:#3b0a1c;--k4:#4a4e63;--ok:#5fd39a;--okbg:#1c4a37;--bad:#ffa07a;--badbg:#5a2c17;--t0:#6b4d08;--t1:#2b3552;--t2:#394771}}
+:root[data-theme=dark]{--bg:#23252e;--page:#15161c;--ink:#f5f3f6;--mut:#c9c6d0;--line:#5d6070;--panel:#30323e;--brand:#30323e;--accent:#ff9db8;--key:#ffc4d3;--draad:#ff86aa;--gaas:#9194a5;--knop:#ffc4d3;--knopt:#3b0a1c;--k4:#4a4e63;--ok:#5fd39a;--okbg:#1c4a37;--bad:#ffa07a;--badbg:#5a2c17;--t0:#6b4d08;--t1:#2b3552;--t2:#394771}
 /* Haakpatroon: elke flashcard is een vakje van een filetpatroon. Karmijn garen op wit, Gabarito en Atkinson Hyperlegible */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#26131b);--page:light-dark(#fbeef2,#190b11);--ink:light-dark(#3b0a1c,#f8e9ee);--mut:light-dark(#7a4456,#cfa9b6);--line:light-dark(#ecc9d4,#4d2836);--panel:light-dark(#fdf3f6,#331a25);--brand:light-dark(#a3123f,#6d0d2b);--accent:light-dark(#d14d76,#e57a9b);--key:light-dark(#a3123f,#ff9db8);
---draad:light-dark(#a3123f,#f0759a);--gaas:light-dark(#d98aa3,#8a4a60);
---k1:#a3123f;--k2:#8a5a00;--k3:#0f6e5e;--k4:light-dark(#5a1730,#8d3355);--k5:#34588f;--k6:#6b4392;
---ok:light-dark(#1d7f4f,#5fd39a);--okbg:light-dark(#ddf2e6,#16382c);--bad:light-dark(#a8430f,#ffa07a);--badbg:light-dark(#fdeadb,#4a2413)}
+:root{color-scheme:light dark;--k1:#a3123f;--k2:#8a5a00;--k3:#0f6e5e;--k5:#34588f;--k6:#6b4392}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -31,8 +31,8 @@ nav a:hover{background:#ffffff38}
 [hidden]{display:none!important}
 button,.knop{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:9px 20px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 button:hover,.knop:hover{border-color:var(--ink)}
-.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
-.pri:hover{background:var(--k4);border-color:var(--k4)}
+.pri{background:var(--knop);color:var(--knopt);border-color:var(--knop)}
+.pri:hover{filter:brightness(1.12)}
 select,input[type=search],textarea{font:16px/1.5 "Atkinson Hyperlegible",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:9px 13px;max-width:100%}
 .rij{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .mut{color:var(--mut)}
@@ -82,14 +82,14 @@ h3.tus{font-size:21px;margin:0 0 4px}
 .lijst .nr{color:var(--key);font-weight:700;font-variant-numeric:tabular-nums}
 .lijst .ok{color:var(--ok);font-weight:700;font-size:15px}
 .lijst p{margin:2px 0 0;font-size:15px;color:var(--mut);grid-column:2/-1}
-mark{background:light-dark(#ffe3a1,#6b4d08);color:inherit;border-radius:3px}
+mark{background:var(--t0);color:inherit;border-radius:3px}
 
 /* Leren: tekst */
 .leer{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start}
 .zij{position:sticky;top:130px;max-height:calc(100vh - 150px);overflow:auto;font-size:15px;line-height:1.35}
 .zij b{display:block;font:700 17px/1.2 Gabarito,sans-serif;margin-bottom:8px}
 .zij a{display:block;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
-.zij a:hover{background:var(--panel)}.zij a[aria-current]{background:var(--k4);color:#fff}
+.zij a:hover{background:var(--panel)}.zij a[aria-current]{background:var(--k1);color:#fff}
 .zij a.gel::after{content:" ✓";color:var(--ok);font-weight:700}.zij a.gel[aria-current]::after{color:#fff}
 #kiessec{display:none;width:100%;margin-bottom:16px}
 .tekst{max-width:780px}
@@ -120,7 +120,7 @@ th{font-family:Gabarito,sans-serif;font-size:15px;background:var(--panel)}
 .fig .rand{stroke:var(--bg);stroke-width:3}.fig .half{stroke:var(--bg);stroke-width:2;fill-opacity:.92}
 .vlak{fill:var(--bg);stroke:var(--mut);stroke-width:1.5}.vlak2{fill:var(--panel)}
 .lijn{fill:none;stroke:var(--mut);stroke-width:2}.paal{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
-.c1{fill:var(--panel);stroke:var(--mut)}.c2{fill:light-dark(#e6eaf6,#2b3552);stroke:var(--mut)}.c3{fill:light-dark(#cfd8f0,#394771);stroke:var(--mut)}
+.c1{fill:var(--panel);stroke:var(--mut)}.c2{fill:var(--t1);stroke:var(--mut)}.c3{fill:var(--t2);stroke:var(--mut)}
 .fig .mens{fill:var(--bg);stroke:var(--ink);stroke-width:2}
 .leg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.leg span{color:#fff;font-weight:700;font-size:15px;padding:3px 12px;border-radius:99px}
 .srij{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:8px;font-size:15px}
