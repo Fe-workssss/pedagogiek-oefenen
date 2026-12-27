@@ -1,6 +1,6 @@
 :root{--bg:#ffffff;--page:#fbeef2;--ink:#3b0a1c;--mut:#7a4456;--line:#ecc9d4;--panel:#fdf3f6;--brand:#a3123f;--accent:#d14d76;--key:#a3123f;--draad:#a3123f;--gaas:#d98aa3;--knop:#a3123f;--knopt:#ffffff;--k4:#5a1730;--ok:#1d7f4f;--okbg:#ddf2e6;--bad:#a8430f;--badbg:#fdeadb;--t0:#ffe3a1;--t1:#e0a100;--t2:#e0a100;--t3:#e6eaf6;--t4:#cfd8f0}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#23252e;--page:#15161c;--ink:#f5f3f6;--mut:#c9c6d0;--line:#5d6070;--panel:#30323e;--brand:#30323e;--accent:#ff9db8;--key:#ffc4d3;--draad:#ff86aa;--gaas:#9194a5;--knop:#ffc4d3;--knopt:#3b0a1c;--k4:#4a4e63;--ok:#5fd39a;--okbg:#1c4a37;--bad:#ffa07a;--badbg:#5a2c17;--t0:#6b4d08;--t1:#ffd54a;--t2:#ffd54a;--t3:#2b3552;--t4:#394771}}
-:root[data-theme=dark]{--bg:#23252e;--page:#15161c;--ink:#f5f3f6;--mut:#c9c6d0;--line:#5d6070;--panel:#30323e;--brand:#30323e;--accent:#ff9db8;--key:#ffc4d3;--draad:#ff86aa;--gaas:#9194a5;--knop:#ffc4d3;--knopt:#3b0a1c;--k4:#4a4e63;--ok:#5fd39a;--okbg:#1c4a37;--bad:#ffa07a;--badbg:#5a2c17;--t0:#6b4d08;--t1:#ffd54a;--t2:#ffd54a;--t3:#2b3552;--t4:#394771}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1E1E1E;--page:#141414;--ink:#F2F2F2;--mut:#D0D0D0;--line:#4F4F4F;--panel:#292929;--brand:#292929;--accent:#E2E2E2;--key:#F5F5F5;--draad:#CFCFCF;--gaas:#8A8A8A;--knop:#F2F2F2;--knopt:#141414;--k4:#3C3C3C;--ok:#D5ECDD;--okbg:#3A5F4B;--bad:#F3D2D2;--badbg:#6E3B3B;--t0:#4A4A4A;--t1:#CFCFCF;--t2:#CFCFCF;--t3:#333333;--t4:#404040}}
+:root[data-theme=dark]{--bg:#1E1E1E;--page:#141414;--ink:#F2F2F2;--mut:#D0D0D0;--line:#4F4F4F;--panel:#292929;--brand:#292929;--accent:#E2E2E2;--key:#F5F5F5;--draad:#CFCFCF;--gaas:#8A8A8A;--knop:#F2F2F2;--knopt:#141414;--k4:#3C3C3C;--ok:#D5ECDD;--okbg:#3A5F4B;--bad:#F3D2D2;--badbg:#6E3B3B;--t0:#4A4A4A;--t1:#CFCFCF;--t2:#CFCFCF;--t3:#333333;--t4:#404040}
 /* Haakpatroon: elke flashcard is een vakje van een filetpatroon. Karmijn garen op wit, Gabarito en Atkinson Hyperlegible */
 :root{color-scheme:light dark;--k1:#a3123f;--k2:#8a5a00;--k3:#0f6e5e;--k5:#34588f;--k6:#6b4392}
 :root[data-theme=light]{color-scheme:light}
@@ -237,3 +237,17 @@ body{font-size:16.5px}nav a{padding:8px 14px;font-size:15px}header p{display:non
 .hm3{background:var(--draad)}
 .hmx{background:transparent}
 @media(max-width:600px){.sthfst{grid-template-columns:minmax(0,1fr)}.stheat{grid-template-columns:repeat(7,minmax(0,1fr))}.hm{width:100%;height:auto;aspect-ratio:1/1}.emblem{width:72px;height:72px}}
+
+/* donkere stand: grijs, doffe accenten */
+:root[data-theme=dark]{--k1:#5C5C5C;--k2:#6A6A6A;--k3:#505050;--k5:#626262;--k6:#565656}
+:root[data-theme=dark] header p,:root[data-theme=dark] .bol p,:root[data-theme=dark] .bol dt,:root[data-theme=dark] .haakwerk .vaklijn{color:#D8D8D8}
+:root[data-theme=dark] #grp a[aria-current],:root[data-theme=dark] .bol .pri{color:#141414}
+:root[data-theme=dark] .bol .pri:hover{background:#D8D8D8}
+:root[data-theme=dark] .haakwerk .patroon rect{stroke:#8A8A8A}:root[data-theme=dark] .haakwerk .patroon .half{fill:#8A8A8A;stroke:#8A8A8A}
+:root[data-theme=dark] .emblem circle{fill:#BDBDBD;stroke:#BDBDBD}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--k1:#5C5C5C;--k2:#6A6A6A;--k3:#505050;--k5:#626262;--k6:#565656}
+:root:not([data-theme=light]) header p,:root:not([data-theme=light]) .bol p,:root:not([data-theme=light]) .bol dt,:root:not([data-theme=light]) .haakwerk .vaklijn{color:#D8D8D8}
+:root:not([data-theme=light]) #grp a[aria-current],:root:not([data-theme=light]) .bol .pri{color:#141414}
+:root:not([data-theme=light]) .bol .pri:hover{background:#D8D8D8}
+:root:not([data-theme=light]) .haakwerk .patroon rect{stroke:#8A8A8A}:root:not([data-theme=light]) .haakwerk .patroon .half{fill:#8A8A8A;stroke:#8A8A8A}
+:root:not([data-theme=light]) .emblem circle{fill:#BDBDBD;stroke:#BDBDBD}}
