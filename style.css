@@ -136,6 +136,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px sol
 th{font-family:Gabarito,sans-serif;font-size:15px;background:var(--panel)}
 .eind{border-top:1px solid var(--line);margin-top:34px;padding-top:4px}
 .eind .rij{justify-content:space-between}
+.eind .volg{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
 
 /* Schema's */
 .fig{margin:22px 0}.fig .scroll{margin:0}
@@ -192,3 +193,47 @@ body{font-size:16.5px}nav a{padding:8px 14px;font-size:15px}header p{display:non
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.navbar,#thema,.eind{display:none}}
+
+/* Leitner-vakken */
+.patroon .half{fill:var(--gaas)}
+.patroon .rafel{fill:var(--bg);stroke:var(--draad);stroke-dasharray:4 3}
+.haakwerk .patroon .half{fill:#f3b9ca;stroke:#f3b9ca}
+.haakwerk .patroon .rafel{fill:transparent;stroke:#fff}
+.haakwerk .vaklijn{display:block;margin-top:4px;color:#fbdfe7;font-size:15px}
+.vakkop{margin:0 0 -4px;font-size:15px}
+
+/* Eindbaas */
+.bazen{display:flex;gap:18px;align-items:center;margin-bottom:22px}
+.bazeninfo{flex:1;min-width:0}
+.bazeninfo b{font:800 20px/1.2 Gabarito,sans-serif}
+.bazeninfo small{color:var(--mut);font-size:15px}
+.emblem{flex:none;width:92px;height:92px}
+.emblem svg{display:block;width:100%;height:100%}
+.emblem circle{fill:var(--bk,#a3123f);fill-opacity:.22;stroke:var(--bk,#a3123f);stroke-width:1.5}
+.emblem circle:last-child{fill-opacity:1}
+.hp{display:flex;gap:4px;margin:8px 0 6px}
+.hp i{flex:1;height:16px;border:2px solid var(--bad);border-radius:3px;background:transparent}
+.hp i.vol{background:var(--bad)}
+
+/* Stats */
+.sgetallen,.stvakken{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0 8px}
+.sgetallen>div,.stvakken>div{background:var(--panel);border-radius:14px;padding:14px 16px}
+.sgetallen b,.stvakken b{display:block;font:800 36px/1 Gabarito,sans-serif;color:var(--key)}
+.sgetallen span,.stvakken span{font-size:15px;color:var(--mut)}
+.stzwak{margin:14px 0 0}
+.stzwak a{color:var(--key);font-weight:700}
+.sttus{font-size:21px;font-weight:800;margin:30px 0 8px}
+.sthfst{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(0,2fr);gap:6px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sthfst a{color:var(--ink);font-weight:700;text-decoration:none}.sthfst a:hover{color:var(--key);text-decoration:underline}
+.sthfst small{grid-column:1/-1;color:var(--mut);font-size:15px}
+.stbar{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.stbar i{display:block;height:100%;background:var(--accent)}
+.stheat{display:grid;grid-template-columns:repeat(7,34px);gap:4px;margin-top:4px}
+.stheat small{text-align:center;color:var(--mut);font-size:13px}
+.hm{display:block;width:34px;height:34px;border-radius:5px;box-sizing:border-box}
+.hm0{background:var(--bg);border:1.5px solid var(--line)}
+.hm1{background:color-mix(in srgb,var(--draad) 28%,var(--bg))}
+.hm2{background:color-mix(in srgb,var(--draad) 60%,var(--bg))}
+.hm3{background:var(--draad)}
+.hmx{background:transparent}
+@media(max-width:600px){.sthfst{grid-template-columns:minmax(0,1fr)}.stheat{grid-template-columns:repeat(7,minmax(0,1fr))}.hm{width:100%;height:auto;aspect-ratio:1/1}.emblem{width:72px;height:72px}}
