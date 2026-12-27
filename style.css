@@ -15,7 +15,7 @@ header.band{background:var(--brand);color:#fff;padding-bottom:12px}
 .hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 header h1{font-size:clamp(28px,3.8vw,42px);font-weight:800}
 header p{color:#fbdfe7;margin:8px 0 0;max-width:60ch}
-#thema{flex:none;background:#ffffff26;border-color:#ffffff66;color:#fff;font-size:15px}
+#thema{--tsb:#ffffffb3;--tsbg:#ffffff26;--tsc:#fff;--tsk:#fff;--tski:#1a1a1a}
 .navbar{position:sticky;top:0;z-index:20;background:var(--brand);padding:6px max(5vw,16px) 10px}
 nav{display:flex;flex-wrap:wrap;gap:6px}
 nav a{color:#fff;text-decoration:none;font:700 16px Gabarito,sans-serif;padding:9px 18px;border-radius:99px;background:#ffffff1f;white-space:nowrap}
@@ -251,3 +251,13 @@ body{font-size:16.5px}nav a{padding:8px 14px;font-size:15px}header p{display:non
 :root:not([data-theme=light]) .bol .pri:hover{background:#D8D8D8}
 :root:not([data-theme=light]) .haakwerk .patroon rect{stroke:#8A8A8A}:root:not([data-theme=light]) .haakwerk .patroon .half{fill:#8A8A8A;stroke:#8A8A8A}
 :root:not([data-theme=light]) .emblem circle{fill:#BDBDBD;stroke:#BDBDBD}}
+
+/* licht/donker-schakelaar */
+.tsw{position:relative;flex:none;width:72px;height:38px;min-height:38px;padding:0;border-radius:99px;border:2px solid var(--tsb);background:var(--tsbg);color:var(--tsc);cursor:pointer;display:block}
+.tsw .tsi{position:absolute;top:50%;width:19px;height:19px;margin-top:-9.5px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;z-index:1}
+.tsw .tsi.s{left:8px}.tsw .tsi.m{right:8px}
+.tsw .tsk{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:var(--tsk);box-shadow:0 1px 3px #0006;transition:transform .2s;z-index:0}
+.tsw[aria-checked=true] .tsk{transform:translateX(34px)}
+.tsw[aria-checked=false] .tsi.s,.tsw[aria-checked=true] .tsi.m{stroke:var(--tski)}
+.tsw:focus-visible{outline:3px solid #f7c948;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.tsw .tsk{transition:none}}

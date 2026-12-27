@@ -525,10 +525,13 @@ function route() {
 const KORT = { 1: "Opvoeden", 2: "Visies", 3: "Geschiedenis", 4: "Modellen", 5: "Orthopedagogiek" };
 
 /* Licht, donker of automatisch */
-const themaKnop = document.getElementById("thema"), THEMAS = ["", "light", "dark"];
-const zetThema = (t) => { if (t) document.documentElement.dataset.theme = t; themaKnop.textContent = { "": "Automatisch", light: "Licht", dark: "Donker" }[t]; };
-zetThema(bewaar.lees("thema", ""));
-themaKnop.onclick = () => { const t = THEMAS[(THEMAS.indexOf(bewaar.lees("thema", "")) + 1) % 3]; if (!t) delete document.documentElement.dataset.theme; bewaar.schrijf("thema", t); zetThema(t); };
+const themaKnop = document.getElementById("thema");
+const themaNu = () => document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+const themaToon = () => themaKnop.setAttribute("aria-checked", themaNu() === "dark");
+{ const t = bewaar.lees("thema", ""); if (t) document.documentElement.dataset.theme = t; }
+themaToon();
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change", themaToon);
+themaKnop.onclick = () => { const n = themaNu() === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; bewaar.schrijf("thema", n); themaToon(); };
 
 addEventListener("hashchange", route);
 route();
